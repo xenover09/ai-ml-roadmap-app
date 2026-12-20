@@ -16,6 +16,7 @@ function createWindow() {
     }
   });
   Menu.setApplicationMenu(null);
+  win.maximize();
   win.loadFile(path.join(__dirname, 'index.html'));
 }
 
