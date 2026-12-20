@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AI/ML Roadmap</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2563eb;--blue-dark:#1d4ed8;--blue-soft:#eff6ff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f9fafb;--card:#fff;--green:#16a34a}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:36px}
+input{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+/* ---------- header / dashboard ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#f4f8ff);border:1px solid var(--line);border-radius:16px;padding:26px 28px 22px}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:1}
+.hero h1{margin:0;font-size:30px;letter-spacing:-.02em}
+.hero p.sub{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.55;max-width:640px}
+.dash{display:flex;gap:28px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.ring{position:relative;width:118px;height:118px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct b{font-size:28px;letter-spacing:-.02em}
+.ring .pct span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stats{display:flex;gap:14px;flex-wrap:wrap;flex:1;min-width:240px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:128px;flex:1}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12.5px;color:var(--muted)}
+.nextup{margin-top:16px;background:var(--blue-soft);border:1px solid #dbeafe;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nextup .lbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-dark)}
+.nextup .what{font-weight:600;font-size:14.5px;flex:1;min-width:180px}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:9px;padding:8px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--blue-dark)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:#cbd5e1;background:#f8fafc}
+.btn.danger{background:#fff;color:#b91c1c;border-color:#fecaca}
+.btn.danger:hover{background:#fef2f2}
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(249,250,251,.94);backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:6px}
+.toolbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 38px 0 38px;background:#fff;font-size:15px;outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9ca3af;pointer-events:none}
+.search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);width:36px;height:36px;font-size:17px;display:none}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--muted);min-height:34px}
+.seg button.on{background:var(--blue);color:#fff}
+.tbtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.tbtn:hover{border-color:#cbd5e1}
+.result-note{font-size:13px;color:var(--muted);margin-top:8px;display:none}
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start;margin-top:8px}
+.side{position:sticky;top:86px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;max-height:calc(100vh - 110px);overflow:auto}
+.side h3{margin:6px 8px 8px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.side a{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.3}
+.side a:hover{background:#f3f4f6}
+.side .num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.side .num.done{background:var(--green);color:#fff}
+.side .sp{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+/* ---------- phase cards ---------- */
+.phase{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;scroll-margin-top:96px}
+.phase-head{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;padding:18px 20px;min-height:64px}
+.phase-head:hover{background:#fcfcfd}
+.pnum{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;border:1px solid #dbeafe}
+.pnum.done{background:var(--green);border-color:var(--green);color:#fff}
+.ptitle{flex:1;min-width:0}
+.ptitle h2{margin:0;font-size:17.5px;letter-spacing:-.01em}
+.ptitle p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.pmeta{flex:0 0 auto;text-align:right}
+.pmeta .pp{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.pmeta .pc{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#eef2f7;border-radius:99px;overflow:hidden;margin:0 20px 4px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .35s ease}
+.bar i.full{background:var(--green)}
+.chev{flex:0 0 auto;color:#9ca3af;transition:transform .2s}
+.phase.open .chev{transform:rotate(180deg)}
+.phase-body{display:none;padding:6px 20px 20px}
+.phase.open .phase-body{display:block}
+.meta-line{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{font-size:12px;font-weight:600;color:var(--blue-dark);background:var(--blue-soft);border:1px solid #dbeafe;border-radius:99px;padding:3px 10px}
+.chip.grey{color:#4b5563;background:#f3f4f6;border-color:var(--line)}
+/* diagram */
+.diagram{border:1px solid var(--line);border-radius:12px;background:#fbfdff;padding:16px;margin:14px 0 6px}
+.diagram h4{margin:0 0 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.fnode{background:#fff;border:1.5px solid #bfdbfe;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.3;flex:1 1 104px;min-height:48px}
+.fnode.hl{background:var(--blue);border-color:var(--blue);color:#fff}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:700;padding:0 3px;flex:0 0 auto;font-size:15px}
+.layers{display:flex;flex-direction:column;gap:6px}
+.layer{border:1.5px solid #bfdbfe;background:#fff;border-radius:9px;padding:9px 14px;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.layer span{font-weight:400;color:var(--muted);font-size:12.5px}
+.layer:nth-child(1){margin:0 36px}.layer:nth-child(2){margin:0 24px}.layer:nth-child(3){margin:0 12px}
+.nnwrap{display:flex;justify-content:center}
+.nnwrap svg{max-width:520px;width:100%;height:auto}
+.diagram .cap{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+/* groups + leaves */
+.group{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:12px}
+.group-head{display:flex;align-items:center;gap:10px}
+.group-head h3{margin:0;font-size:15px;flex:1}
+.group-head .gp{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.leaves{list-style:none;margin:8px 0 4px;padding:0}
+.leaf label{display:flex;align-items:flex-start;gap:11px;padding:8px 10px;border-radius:9px;cursor:pointer;min-height:40px}
+.leaf label:hover{background:#f8fafc}
+.leaf input[type=checkbox],.group-head input[type=checkbox]{appearance:none;-webkit-appearance:none;width:21px;height:21px;flex:0 0 auto;border:1.8px solid #cbd5e1;border-radius:6px;background:#fff;margin:1px 0 0;cursor:pointer;position:relative;padding:0;min-height:21px}
+.leaf input[type=checkbox]:checked,.group-head input[type=checkbox]:checked{background:var(--blue);border-color:var(--blue)}
+.leaf input[type=checkbox]:checked::after,.group-head input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.group-head input[type=checkbox]:indeterminate{background:#93c5fd;border-color:#93c5fd}
+.group-head input[type=checkbox]:indeterminate::after{content:"";position:absolute;left:4px;right:4px;top:8.5px;height:2.4px;background:#fff;border-radius:2px}
+.leaf .txt{font-size:14.5px;line-height:1.45;padding-top:1px}
+.leaf.done .txt{color:#9ca3af;text-decoration:line-through}
+.checkpoint{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:12px 16px;margin-top:16px;font-size:14px;line-height:1.55}
+.checkpoint b{color:#166534}
+.res{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+.res b{color:var(--ink)}
+.empty{display:none;text-align:center;padding:56px 20px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:14px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.trends{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.trends h2{margin:0 0 6px;font-size:17.5px}
+.trends p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.trend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.trend{border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.trend b{display:block;font-size:14px;margin-bottom:3px}
+.trend span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+footer{text-align:center;color:#9ca3af;font-size:12.5px;padding:26px 10px 6px;line-height:1.6}
+/* modal */
+.overlay{display:none;position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:60;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:26px;max-width:400px;width:100%}
+.modal h3{margin:0 0 8px;font-size:18px}
+.modal p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px rgba(37,99,235,.45)}100%{box-shadow:none}}
+@media (max-width:860px){
+ .layout{grid-template-columns:1fr}
+ .side{display:none}
+ .hero{padding:22px 18px 18px}
+ .hero h1{font-size:25px}
+ .dash{gap:18px}
+ .phase-head{padding:16px}
+ .phase-body{padding:4px 16px 18px}
+ .bar{margin:0 16px 4px}
+ .layer:nth-child(1){margin:0 18px}.layer:nth-child(2){margin:0 12px}.layer:nth-child(3){margin:0 6px}
+ .fnode{flex-basis:92px;font-size:12.5px;padding:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <h1>AI / ML Roadmap</h1>
+      <p class="sub">A complete step-by-step path from zero to a working AI/ML engineer — Python, maths, data, machine learning, deep learning, LLMs, RAG, agents, deployment and career. Open a topic, learn each item, and tick it off.</p>
+      <div class="dash">
+        <div class="ring" role="img" aria-label="Overall progress">
+          <svg width="118" height="118" viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="52" fill="none" stroke="#e5e7eb" stroke-width="10"/>
+            <circle id="ringArc" cx="59" cy="59" r="52" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          </svg>
+          <div class="pct"><b id="bigPct">0%</b><span>complete</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statDone">0</b><span>topics ticked off</span></div>
+          <div class="stat"><b id="statLeft">0</b><span>topics remaining</span></div>
+          <div class="stat"><b id="statPhases">0 / 16</b><span>phases finished</span></div>
+        </div>
+      </div>
+      <div class="nextup" id="nextUp">
+        <span class="lbl">Next up</span>
+        <span class="what" id="nextWhat">—</span>
+        <button class="btn" id="nextBtn" type="button">Go to it</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Search topics — try “gradient”, “RAG”, “SQL”…" aria-label="Search topics">
+        <button class="clear" id="clearSearch" type="button" aria-label="Clear search">×</button>
+      </div>
+      <div class="seg" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" class="on">All</button>
+        <button type="button" data-filter="todo">Remaining</button>
+        <button type="button" data-filter="done">Done</button>
+      </div>
+      <button class="tbtn" id="expandAll" type="button">Expand all</button>
+      <button class="tbtn" id="collapseAll" type="button">Collapse all</button>
+      <button class="tbtn" id="resetBtn" type="button" style="color:#b91c1c">Reset progress</button>
+    </div>
+    <div class="result-note" id="resultNote"></div>
+  </div>
+
+  <div class="layout">
+    <nav class="side" id="sideNav" aria-label="Phases"><h3>The path</h3></nav>
+    <main id="main"></main>
+  </div>
+
+  <footer>Progress is saved on this device, in this browser. A topic is done when you can explain it in your own words and use it in code — not just when you have watched it.</footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Reset all progress?</h3>
+    <p>Every tick will be removed and your percentage will go back to 0%. This cannot be undone.</p>
+    <div class="row">
+      <button class="btn ghost" id="cancelReset" type="button">Keep my progress</button>
+      <button class="btn danger" id="confirmReset" type="button">Yes, reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= DATA =================
+   phase: [title, description, time, diagramTitle, diagramType, diagramNodes, checkpoint, resources, groups]
+   group: [groupTitle, [leaf, leaf, ...]]  */
+var PHASES = [
+["Setup","Set up your tools once, properly, so nothing blocks you while learning.","About 1 week","Your workspace, ready","flow",
+ ["Install Python","VS Code editor","Terminal basics","Git + GitHub","Kaggle account","Google Colab","Notes system"],
+ "Python runs, you can create and run a file in VS Code, your first GitHub repository exists, and your first Python lesson opens without trouble.",
+ "python.org · VS Code · GitHub · Kaggle · Google Colab (all free)",
+ [["Tools to install",["Install the latest stable Python and check it with python --version","Install VS Code with the Python extension","Install Git and create a GitHub account","Create your first GitHub repository"]],
+  ["Terminal basics",["Move between folders: cd, ls / dir, pwd","Create folders and files from the terminal","Run a Python file from the terminal"]],
+  ["Free accounts",["Kaggle — datasets and practice competitions","Google Colab — notebooks with a free GPU sometimes","A notes folder or notebook, one section per phase"]],
+  ["Folder structure",["One main folder: 01-python, 02-maths, 03-data, 04-ml, 05-deep-learning, 06-genai, projects","Every project gets its own folder and README: problem, what you built, result"]]]],
+
+["Python","The language everything else stands on. Learn it deeply, write code yourself every day.","9–10 weeks","How Python fits together","flow",
+ ["Syntax & variables","Strings","Control flow","Data structures","Functions","OOP","Files & APIs","Testing"],
+ "You can write a 100–200 line program from scratch without looking anything up, find your own errors, and explain why each part is there. Final project complete.",
+ "Harvard CS50P (free audit) · Kaggle Learn Python · official Python docs",
+ [["Syntax and variables",["Assignment, naming rules, comments","Data types: int, float, str, bool, None","Type conversion: int(), float(), str()","Operators: arithmetic, comparison, logical, membership"]],
+  ["Strings",["Indexing and slicing [start:stop:step]","Methods: split, join, strip, replace, lower / upper","f-string formatting","Why strings are immutable"]],
+  ["Control flow",["if / elif / else","for loops, range, enumerate, zip","while, break, continue","Boolean logic"]],
+  ["Data structures",["Lists: append, insert, remove, sort, slicing","List comprehensions and nested lists","Tuples and sets: when immutability helps","Set operations: union, intersection","Dictionaries: key–value, get(), keys / values / items","Dict comprehensions and nested dicts","The counting pattern: frequency counting"]],
+  ["Functions",["Parameters, return values, default values","*args and **kwargs","Lambda functions, map / filter idea","Scope: local, global, closures","Writing docstrings","Small functions: one function, one job"]],
+  ["Errors and debugging",["Recognise SyntaxError, TypeError, ValueError, KeyError","try / except / else / finally","Raising your own exceptions with raise","Reading a traceback, print debugging, breakpoints","Debugging method: read the last line, check real values, shrink the problem, change one thing at a time"]],
+  ["Files and data",["open(), read, write, the with statement","Reading and writing CSV, the json module","Paths with os and pathlib","Environment variables with os.environ — API keys live here"]],
+  ["Modules and libraries",["import, from-import, writing your own module","random, math, statistics, datetime","pip install and requirements.txt","Virtual environments: creating and activating a venv"]],
+  ["Object-oriented programming",["Class and object: the blueprint vs the thing built from it","__init__, self, attributes, methods","Class variables vs instance variables","Inheritance, super(), method overriding","When inheritance is wrong: composition","Encapsulation: private names _x, properties","Magic methods: __str__, __repr__, __len__, __eq__"]],
+  ["Testing",["Checking with assert","pytest basics: test_ functions","Thinking about edge cases: empty input, wrong input"]],
+  ["Clean, production-style code",["Clear names: customer_count, not x","Type hints: def f(x: int) -> str","PEP8 style, formatters like black / ruff"]],
+  ["Advanced ideas",["Generators: yield, reading big files in chunks","Decorators: the @timer idea","Context managers: what with really does","Async idea: await, when API calls pile up"]],
+  ["APIs and JSON",["HTTP requests: GET, POST, headers, status codes","The requests library, parsing JSON","Sending an API key in a header, handling errors","Rate limits and retries"]],
+  ["A second language later: TypeScript",["Just the basics: variables, functions, types","Enough to understand the web side of AI products","Go deep only when a project demands it"]],
+  ["Practice and projects",["Solve 3–4 small problems a week, thinking on paper first: input, output, steps","Project: expense tracker CLI app","Project: password generator","Project: file organizer","Project: fetch data from a public API and build a report","Every project on GitHub with a README"]]]],
+
+["CS Fundamentals & DSA","How computers, the internet and efficient code actually work — the base under every AI system.","4–6 weeks","From machine to algorithm","flow",
+ ["How computers work","Linux & terminal","Internet & web","Git in depth","Data structures","Algorithms","Big-O"],
+ "An OOP project is on GitHub with a README. You can write binary search yourself and explain why it is fast.",
+ "CS50x lectures (free) · official Git docs · free DSA practice sites",
+ [["How a computer works",["CPU, RAM and storage — the difference","Binary, bytes, KB / MB / GB","Why GPUs are fast for ML: parallel maths"]],
+  ["Linux and terminal",["pwd, ls, cd, mkdir, cp, mv, rm","File permissions — the basics","Shell script basics","Processes and ports — the idea"]],
+  ["Internet and web",["The client–server model","HTTP / HTTPS, parts of a URL","DNS: name to address","REST APIs: endpoint, method, JSON response","Authentication: API keys, tokens, OAuth basics"]],
+  ["Git in depth",["init, add, commit, status, log","Branches, merging, resolving conflicts","Remotes: push, pull, clone","Pull requests and .gitignore","Writing clear commit messages: what changed and why"]],
+  ["Data structures",["Arrays / lists and strings — deeply, this is daily work","Hash maps (dicts), stacks, queues","Linked lists — the idea","Trees and graphs — the idea"]],
+  ["Algorithms",["Linear search and binary search","Sorting: how bubble sort works, using built-in sort well","Recursion and the base case","Two pointers and sliding window — the idea"]],
+  ["Big-O notation",["O(1), O(log n), O(n), O(n log n), O(n²)","Estimating how fast your own code is, and why"]]]],
+
+["Maths","The language inside ML. No memorising formulas — understand what each one means. A little every day, alongside everything else.","Runs in parallel, 30–45 min a day","The maths map","flow",
+ ["Algebra","Statistics","Probability","Bayes' theorem","Linear algebra","Calculus","Gradient descent"],
+ "You can explain gradient descent, Bayes' theorem and the dot product in your own words with an example. A formula no longer scares you — you see its meaning.",
+ "Khan Academy · StatQuest · 3Blue1Brown (all free)",
+ [["Numbers and algebra",["Fractions, decimals, percentages, ratios","Powers, roots, laws of exponents","Solving equations, isolating a variable","Inequalities and absolute value","Logarithms: what log means and why ML uses it"]],
+  ["Functions and graphs",["The f(x) idea: input → output","Slope, intercept, the line y = mx + b","Recognising quadratic and exponential shapes","Reading graphs: axes, scale, trend"]],
+  ["Descriptive statistics",["Mean, median, mode — when to use which","Range, variance, standard deviation","Percentiles, quartiles, IQR","Spotting and handling outliers","Correlation — and why it is not causation"]],
+  ["Shapes of data",["The normal distribution (the bell curve)","Skew: data leaning to one side","Z-score: how far from the average","Standardisation: why mean 0, std 1"]],
+  ["Probability basics",["Events, sample space, why probability sits between 0 and 1","Independent vs dependent events","Conditional probability P(A|B)","Multiplication and addition rules"]],
+  ["Bayes' theorem",["Prior, likelihood, posterior — the idea","Understanding it through a spam filter","The medical-test example: why base rates matter","Its link to Naive Bayes"]],
+  ["Distributions",["Bernoulli and binomial: yes/no experiments","Normal: shape from mean and spread","Uniform and Poisson — recognising them","Expected value and variance"]],
+  ["Inference: guessing from a sample",["Population vs sample","Sampling bias: wrong sample, wrong answer","Confidence intervals — the idea","Hypothesis testing: what a p-value really means","A/B testing basics: real difference or luck?"]],
+  ["How this connects to ML",["Why a model's prediction is a probability","Why moving the threshold changes precision and recall","Calibration: when it says 80%, it should be right 80% of the time"]],
+  ["Vectors",["A vector as a list with direction and length","Addition and scalar multiplication","Dot product: measuring how alike two vectors are","Cosine similarity: the base of search and recommendations"]],
+  ["Matrices",["A matrix as a table, shape (rows × columns)","Matrix multiplication and the dimension rule","Transpose, identity, inverse — the idea","Datasets, images and weights are all matrices"]],
+  ["Calculus",["Derivative: rate of change, slope","Partial derivatives: change one variable, hold the rest","Chain rule: the foundation of backpropagation","Gradient: all partials together"]],
+  ["Optimisation",["Loss function: error as one number","Gradient descent: small steps downhill","Learning rate: how big each step is","Local minima, momentum, Adam — the idea","Convex vs non-convex in plain words"]]]],
+
+["Data & SQL","Data is the fuel. Real data is messy — whoever can clean and question it has already won half of ML.","6–8 weeks","The data pipeline","flow",
+ ["Raw data","NumPy","Clean with Pandas","Explore (EDA)","Visualise","SQL","Pipelines"],
+ "Given a brand-new dataset you can clean it, explore it, show findings in graphs, answer questions with SQL — and explain what weakness in the data could break a model.",
+ "Kaggle Learn (Pandas, SQL) · official NumPy / Pandas docs",
+ [["NumPy",["Creating arrays: array, zeros, ones, arange, linspace","Shape, ndim, dtype, reshape","Indexing, slicing, boolean masks","Vectorised operations and broadcasting — and why they are fast","Aggregation: sum, mean, std, what axis means","Random numbers, setting a seed, reproducibility","Matrix operations: dot, matmul, transpose"]],
+  ["Pandas basics",["Series and DataFrame","Reading CSV, Excel, JSON, Parquet","head, tail, info, describe, shape","Selecting columns: loc, iloc, boolean filters","Sorting, value_counts, unique"]],
+  ["Cleaning data",["Missing values: isna, fillna, dropna — and writing down why you chose","Removing duplicates","Fixing types: to_numeric, to_datetime","Cleaning strings: str.strip, str.lower, str.contains","Handling outliers: cap or remove, with a reason"]],
+  ["Transforming data",["groupby: split–apply–combine","Merge / join: inner, left, right, outer","Concat, pivot_table, melt","Apply and lambda — but vectorised first","Date features: year, month, day, weekday"]],
+  ["Matplotlib",["Figure, axes, plot, scatter, bar, hist","Titles, labels, legends: the graph should speak for itself","Subplots: several graphs together","Saving figures with savefig for reports"]],
+  ["Seaborn",["Distributions: histplot, kdeplot","Relationships: scatterplot, lineplot","Categories: barplot, boxplot, violinplot","Heatmaps for correlation","Pairplots — recognising them"]],
+  ["EDA checklist",["The shape of the data and what each column means","Missing, duplicate and wrong values","Every number column: distribution and outliers","How the target column relates to the rest","How imbalanced the categories are","Writing findings: what you found, what surprised you, what will be hard for a model"]],
+  ["Telling a story with data",["One graph, one point","Axis scales that don't mislead","Numbers with their meaning written next to them","Project: take a real Kaggle dataset, clean it, answer 5 questions with graphs and numbers, write the report"]],
+  ["SQL core",["SELECT, WHERE, ORDER BY, LIMIT","DISTINCT and AS aliases","Aggregates: COUNT, SUM, AVG, MIN, MAX","GROUP BY, and HAVING vs WHERE","CASE WHEN: values based on conditions"]],
+  ["SQL in depth",["JOINs: inner, left, right, full, self","Subqueries and CTEs (WITH)","Window functions: ROW_NUMBER, RANK, LAG / LEAD","String and date functions","Indexes: why queries get fast","Reading EXPLAIN output — the basics"]],
+  ["Database design basics",["Tables, primary keys, foreign keys","Normalisation: don't repeat data","Relational vs NoSQL — when each fits","PostgreSQL basics; pgvector will matter later"]],
+  ["Data pipelines — the idea",["ETL / ELT: extract, transform, load","Batch vs streaming data","Data quality checks: nulls, ranges, duplicates","Formats: when CSV, JSON or Parquet"]]]],
+
+["Machine Learning","Teach the computer from data instead of rules — algorithms, honest evaluation, and real projects with numbers.","3–4 months","Every ML project, in order","flow",
+ ["Problem","Data","Features","Train","Evaluate","Deploy"],
+ "On a new problem you can clean the data, choose an algorithm and say why, choose a metric and say why, avoid overfitting and leakage, and explain the result in numbers.",
+ "Andrew Ng ML Specialization (free audit) · Kaggle Learn ML · StatQuest",
+ [["Core ideas",["Supervised, unsupervised and reinforcement learning","Features, labels / targets, predictions","Train, validation and test — the difference","Overfitting, underfitting, the bias–variance tradeoff","Data leakage: its forms and how to prevent it","The order of every ML problem: define, data, features, split, train, measure, improve"]],
+  ["Regression",["Linear regression: the line and what coefficients mean","Ridge and Lasso: why regularisation","MAE, MSE, RMSE, R² — when each one","Reading residuals: the pattern in the errors"]],
+  ["Classification basics",["Logistic regression, sigmoid, thresholds","KNN, measuring distance, why scaling matters","Naive Bayes for text","SVM basics: the margin idea"]],
+  ["The scikit-learn way",["The fit / predict / score interface","train_test_split and stratify","Pipelines and ColumnTransformer","Setting random_state"]],
+  ["Decision trees",["How a split is chosen: impurity, Gini, entropy","Depth and min samples: stopping overfitting","Reading and explaining a tree","The limits of feature importance"]],
+  ["Random forests",["Bagging: many trees, majority vote","Out-of-bag idea","Parameters: n_estimators, max_depth"]],
+  ["Gradient boosting",["Boosting: fixing errors step by step","Learning rate vs number of trees","XGBoost, LightGBM, CatBoost — when each","Early stopping on validation data","Why boosting usually wins on tabular data"]],
+  ["Tuning",["Hyperparameters vs parameters","Grid search and random search","Cross-validation: KFold, StratifiedKFold, GroupKFold","Time series: never shuffle time","Avoiding leakage while tuning: everything inside the pipeline"]],
+  ["Clustering",["K-Means: centres, distance, choosing K with the elbow","Hierarchical clustering and dendrograms","DBSCAN basics: dense regions, noise apart","Naming clusters and extracting meaning"]],
+  ["Dimensionality reduction",["PCA: finding the real directions, keeping variance","t-SNE / UMAP for looking only","Feature selection: filter and wrapper ideas"]],
+  ["Anomaly detection",["Isolation Forest — the idea","Fraud has few labels; this path works there"]],
+  ["Time series basics",["Trend, seasonality, noise","Lag features and rolling means","Splitting by time — never leak the future","Forecasting idea, Prophet basics"]],
+  ["Recommenders basics",["Collaborative filtering: similar people","Content-based: similar items","The link to embeddings, which returns in GenAI"]],
+  ["Classification metrics",["Reading a confusion matrix","Precision, recall, F1 — which mistake costs more","ROC-AUC vs PR-AUC; PR tells the truth under imbalance","Choosing the threshold from business cost","Accuracy only when classes are balanced"]],
+  ["Regression metrics",["MAE vs RMSE: punishing big errors","MAPE's weakness near zero"]],
+  ["Calibration",["Is the predicted probability honest?","Calibration curves, Brier score basics","Platt / isotonic scaling basics"]],
+  ["Explainability",["Feature importance and its limits","SHAP: each feature's share in one prediction","Partial dependence basics","Writing a model card: data, metric, weakness, limits"]],
+  ["A/B testing",["Control vs treatment, random splitting","Deciding sample size and duration first","Reading the result: real difference or luck"]],
+  ["Feature engineering",["Encoding categories: one-hot encoding","Scaling features to comparable ranges","Extracting day / month from dates","Building new features from existing columns"]],
+  ["Projects",["Practice: house price prediction (regression)","Practice: a classification problem like Titanic","Practice: customer clusters, named and explained","Practice: spam / sentiment with Naive Bayes","One real project: a real problem, deployed, with numbers showing the benefit"]]]],
+
+["Deep Learning","Neural networks from the inside, PyTorch, computer vision, and the Transformer behind every modern model.","3–4 months","Inside a neural network","network",
+ ["Input","Hidden layers","Output"],
+ "You can train your own neural network, explain CNNs and Transformers with examples, and use a trained model for a small real task — not just run it, explain it.",
+ "PyTorch official tutorials · fast.ai · Andrew Ng DL Specialization (audit) · 3Blue1Brown",
+ [["The neuron",["Weights, bias, weighted sum","Activations: ReLU, sigmoid, tanh, softmax — when each","Why without activation a network is just a line"]],
+  ["Architecture",["Input, hidden and output layers","Width vs depth","Counting parameters","Output layer: 1 neuron for regression, softmax for classification"]],
+  ["Training",["Forward pass","Loss: MSE vs cross-entropy","Backpropagation via the chain rule","Optimisers: SGD, momentum, Adam","Learning rate, schedules, warmup basics","Epochs, batch size, steps"]],
+  ["Regularisation",["Dropout","Weight decay","Early stopping","Data augmentation","Batch norm and layer norm — the idea"]],
+  ["Common problems",["Vanishing / exploding gradients","Dead ReLU","Overfitting signs: train loss down, validation up","Loss not falling? Checklist: data, learning rate, labels, code"]],
+  ["PyTorch tensors",["Creating tensors: shape, dtype, device","Operations: add, matmul, reshape, squeeze","Converting to and from NumPy","Moving to GPU, CUDA basics"]],
+  ["Autograd",["requires_grad and backward()","Forgetting to zero gradients — the classic mistake","no_grad during evaluation"]],
+  ["Building models",["nn.Module, __init__ and forward","nn.Linear, nn.ReLU, nn.Sequential","Writing a custom layer","Viewing and counting parameters"]],
+  ["Data and the training loop",["Dataset, DataLoader, batches, shuffle","The 5 steps of the training loop — understand, don't memorise","Validation loop, collecting metrics","Saving / loading checkpoints: state_dict","Mixed precision basics, free Colab GPU"]],
+  ["Transfer learning",["Pretrained models, freezing a feature extractor","Fine-tuning: unfreezing the last layers","Small learning rate while fine-tuning"]],
+  ["Images as data",["Pixels, RGB channels, height × width","Normalisation, resize, crop","Augmentation: flip, rotate, colour jitter"]],
+  ["CNNs",["Convolution filters, kernel size, stride, padding","What a feature map shows","Pooling: max, average, global","ResNet skip connections — the idea","EfficientNet and Vision Transformers (ViT) basics"]],
+  ["Computer vision tasks",["Classification: what is in the image","Object detection: boxes, IoU, YOLO basics","Segmentation: a label per pixel","Face recognition: embeddings and distance","OCR basics: text from images","Project: an AI attendance system with face recognition, deployed"]],
+  ["Sequence models",["RNNs: reading with memory, and their limits","LSTM / GRU gates — the idea","Vanishing gradients in sequences"]],
+  ["Transformers",["Token embeddings + positional encoding","Self-attention: query, key, value in plain words","Why multi-head attention","Feed-forward, residual connections, layer norm","Encoder (BERT) vs decoder (GPT) vs both (T5)"]],
+  ["Pretraining and fine-tuning",["Pretraining: lots of data, general understanding","Fine-tuning: little data, specific task","Full fine-tuning vs PEFT","LoRA: training small adapters","QLoRA: LoRA on a quantised model, less GPU","Instruction tuning, RLHF / DPO basics","Avoiding catastrophic forgetting"]],
+  ["Hugging Face",["transformers, datasets, tokenizers, PEFT","Taking models from the hub, checking licences","Using Trainer and writing your own loop"]],
+  ["First deep learning project",["Train your own network on MNIST or Fashion-MNIST (practice, not portfolio)","Explain why the loss is falling, in your own words"]]]],
+
+["NLP & LLMs","How language models really work, and how to build reliable applications on top of their APIs.","4–6 weeks","From text to answer","flow",
+ ["Text","Tokens","Embeddings","Attention","Transformer","Answer"],
+ "You can call an LLM API from your own code, get structured JSON back, use tool calling, and explain tokens, context windows and hallucination clearly.",
+ "Hugging Face NLP course (free) · OpenAI / Gemini API docs",
+ [["Cleaning text",["Lowercase, punctuation, stopwords","Stemming vs lemmatisation","Extracting patterns with regex","Detecting language, handling mixed-language text"]],
+  ["Classic methods",["Bag of words and what TF-IDF means","Naive Bayes and logistic regression on text","When the old method wins: little data, fast, cheap"]],
+  ["Tokenisation",["Word, subword and character tokens","BPE: common pieces","Counting tokens — cost comes from tokens","Vocabulary and the unknown token"]],
+  ["Embeddings",["Word2vec idea: words used together sit close","Sentence embeddings: a whole sentence as one vector","Measuring similarity with cosine similarity","Choosing an embedding model: size, language, speed","Multilingual embeddings"]],
+  ["How an LLM works",["Predicting the next token, choosing by probability","Temperature and top-p: the randomness dial","Context window: how much it can hold","Why hallucination happens","Knowledge cutoffs: the model doesn't know everything"]],
+  ["Using LLM APIs",["Chat structure: system, user, assistant","Streaming responses","Structured output with JSON schema","Function / tool calling","Errors, retries, rate limits, timeouts","Counting cost: input / output tokens, caching","Keeping API keys in environment variables, never in code"]],
+  ["Context engineering",["Beyond prompts: the right information, at the right time, in the right shape","Writing system prompts: role, limits, format","Choosing few-shot examples","Managing long conversations: summarising, trimming","Don't fill the context, select it — too much information also breaks answers"]],
+  ["Choosing a model",["Big vs small: quality, speed, cost","Open-weight models: Llama, Qwen, Mistral, DeepSeek basics","Routing: easy work to a small model, hard work to a big one"]]]],
+
+["RAG","Make AI answer from your own documents — the most-used AI system in companies today.","3–5 weeks","The RAG pipeline","flow",
+ ["Documents","Chunking","Embeddings","Vector DB","Retrieval","LLM answer"],
+ "A deployed assistant answers from real documents with citations, and you have evaluation numbers proving how often it is right.",
+ "ChromaDB / FAISS / Qdrant docs · LangChain docs (free)",
+ [["Loading documents",["Text from PDFs, Word, web pages, databases","Cleaning: headers, footers, repeated text","Metadata: source, date, page number"]],
+  ["Chunking",["Fixed size, and why overlap","Semantic chunking — the idea","Too big: too much noise. Too small: meaning breaks","Handling tables and lists separately"]],
+  ["Vector databases",["ChromaDB, FAISS, Qdrant, pgvector — when each","Indexes: the HNSW idea, fast searching","Metadata filters: search only this source","Updating and deleting old documents"]],
+  ["Better retrieval",["Hybrid search: BM25 keywords + vectors","Rerankers: cross-encoders re-order results","Query rewriting: improving the question","Choosing top-k and score thresholds"]],
+  ["Generating the answer",["Answer only from the given context — clear instructions","Showing sources / citations","Teaching it to refuse when the answer isn't there","Answering in the language the question was asked in"]],
+  ["RAG evaluation",["Golden dataset: question + correct answer + correct source","Measuring retrieval: did the right chunk arrive? (recall@k)","Measuring answers: faithfulness, relevance","Ragas / DeepEval basics","LLM-as-judge — and checking the judge"]],
+  ["Failure modes",["Right chunk never found: chunking / embedding problem","Chunk found, answer wrong: prompt / model problem","Old document answering: update problem","Two sources disagreeing: check order and dates"]],
+  ["Project",["Build a RAG assistant over real business documents, deployed","Show eval numbers and source citations with it"]]]],
+
+["AI Agents","AI that doesn't just answer — it takes steps, uses tools, and finishes work. Built reliably, with guardrails and evals.","4–6 weeks","The agent loop","cycle",
+ ["Think","Choose a tool","Run the tool","Observe result","Next step"],
+ "One deployed agent does real work, with traces and eval numbers as proof, and can run without constant supervision.",
+ "MCP official docs · LangGraph docs · Langfuse docs (free)",
+ [["What an agent is",["Workflow (fixed steps) vs agent (decides itself)","When you don't need an agent: simple work, simple code","Planning: breaking work into steps","ReAct: think, act, observe"]],
+  ["Designing tools",["A clear tool definition: name, meaning, parameters","Schemas: types, required fields, examples","Keeping tool responses short and clear","Designing error responses the agent can understand","Least privilege: only the access a tool needs"]],
+  ["MCP — Model Context Protocol",["What MCP is and why it was created","Building an MCP server: exposing tools","Connecting an MCP client","Project: your own MCP server over a public API, with tests and README"]],
+  ["Memory",["Short-term: conversation context","Long-term: memory in a vector database","Episodic: records of past work","Memory isn't just storing — selecting and forgetting too"]],
+  ["Multi-agent systems",["Supervisor pattern: one assigns, others do","Specialist agents: one writes, one checks","Handoffs: passing work and context along","LangGraph basics: state and graphs","When multi-agent is a burden: make one agent strong first"]],
+  ["Reliability",["Step budgets and cost budgets: loops must stop","Timeouts, retries, fallback models","Another path when a tool fails","Human-in-the-loop: approval for dangerous actions","Traces: a record of every tool call"]],
+  ["Guardrails",["Input checks: blocking bad or harmful requests","Output checks: format, private data, false claims","Tool guardrails: approval before delete / send","Rate and cost limits"]],
+  ["Agent evaluation",["Task sets: fixed work, a clear definition of success","Trajectory evals: were the steps right, not just the result","Catching regressions in steps and cost","Running evals after every change, as a CI gate"]],
+  ["Observability",["Tracing with Langfuse / LangSmith basics","Every request: tokens, latency, cost, tool calls","Grouping similar failures together","A dashboard: today's cost, today's errors"]],
+  ["Project",["Build one agent that does a real job end to end","Ship it with traces and eval results as proof"]]]],
+
+["Multimodal AI","Text, images and voice in one system — vision-language models, speech, and multimodal search.","2–4 weeks","Many inputs, one model","flow",
+ ["Text","Image","Audio","Multimodal model","Answer"],
+ "You can build a feature that takes an image or voice input and does something useful with it, and you know where it fails.",
+ "Hugging Face multimodal models · Whisper docs (free)",
+ [["Vision-language models",["Image + question, answer in text","Understanding documents: invoices, forms, screenshots","Reading charts, extracting tables","Failure shapes: small text, rotated pages"]],
+  ["Speech",["Speech-to-text: Whisper basics","Text-to-speech: generating voice","Challenges in non-English speech","Real-time voice agents: latency is everything"]],
+  ["Image generation basics",["How diffusion models work — the idea","Text to image, editing, inpainting","Copyright and the limits of using faces"]],
+  ["Multimodal RAG",["Searching images and text together","Reading a document page as an image"]]]],
+
+["Small & On-Device Models","Not every job needs a giant model. Small models are cheaper, faster and private — a growing skill for 2027–28.","2–3 weeks","Big model, small footprint","flow",
+ ["Large model","Quantise / distil","Small model","Runs on device"],
+ "You can run a small model locally, measure its quality honestly, and say when small is enough and when it isn't.",
+ "Ollama · llama.cpp · Hugging Face (free)",
+ [["Small language models",["When 1B–8B models are enough","Routing: easy work small, hard work big","Running locally: Ollama, llama.cpp basics"]],
+  ["Quantisation",["FP16 to INT8 / INT4: smaller size, slightly lower quality","The GGUF format basics","Measuring quality after quantising — never guessing"]],
+  ["Distillation",["A big teacher model teaching a small student","A small model specialised for your exact job"]],
+  ["On-device AI",["Models on phone / laptop, no internet needed","Privacy: data never leaves the device","Battery and size limits","Edge AI basics: models on cameras and sensors"]]]],
+
+["Deployment & MLOps","What lives only on your laptop is not a portfolio. Ship it, watch it, keep it cheap and reliable.","4–6 weeks, then ongoing","Code to production","flow",
+ ["Code","Tests","Docker image","Deploy","Monitor"],
+ "At least one project is live on Docker or free hosting, another person can open and use it, and you can say where it will break and how you protected it.",
+ "FastAPI docs · Docker docs · Hugging Face Spaces · Render free tier",
+ [["FastAPI",["Routes, requests, responses, status codes","Validating input with Pydantic","Putting your model behind an API","Auto-generated Swagger docs — use them","Streamlit / Gradio for quick demos"]],
+  ["Docker",["Image vs container","Writing a Dockerfile, layer caching","Pinning requirements, .dockerignore","Docker Compose basics","Virtual environments and reproducible setups"]],
+  ["CI/CD",["GitHub Actions: tests on every push","Eval gates: quality drops, deploy stops","Dev, staging, production — the idea","Secrets: keys never in code"]],
+  ["Hosting",["Hugging Face Spaces and Render free tiers","Cloud basics: what AWS / GCP / Azure are for","Kubernetes: recognise it now, depth later","Basic web knowledge: HTTP, JSON, status codes"]],
+  ["Model serving",["vLLM basics: fast LLM serving, PagedAttention idea","Batching: many questions together","Caching: repeated question, no repeated cost","ONNX basics: converting models to a fast format"]],
+  ["Cost and latency",["Counting tokens, the cost of every feature","Measuring latency: first token, full answer","Small model + cache + less context = cheaper","Budget alerts before costs surprise you"]],
+  ["MLOps",["Experiment tracking with MLflow","Model registry, versions, rollback","Data versioning basics","Drift: data changes, model ages — monitoring and retraining"]],
+  ["LLMOps",["Prompt versioning in Git","Building eval datasets from real questions","Tracing every request","Quality metrics: groundedness, relevance","Feedback loops: user error reports improve evals"]],
+  ["Every deployed project ships with",["A live link that opens and works","A README: problem, approach, result, limits","A short demo video or screenshots","Numbers: accuracy, speed, time saved"]]]],
+
+["AI Security & Ethics","Keep systems safe: prompt injection, private data, bias, and the rules that are coming.","2–3 weeks","Layers of defence","layers",
+ ["Input checks","Access control","Guardrails","Output checks","Audit & records"],
+ "You can explain the main attacks on an AI system and show the defences you built into your own projects.",
+ "OWASP LLM Top 10 (free) · EU AI Act summaries",
+ [["Prompt injection",["Direct: the user rewrites your instructions","Indirect: hidden instructions inside documents / websites","Defence: keep data and instructions separate, limit tool access","Jailbreaks: recognising and blocking them"]],
+  ["Protecting data",["Private data (names, numbers, addresses): think before sending to a model","Stopping API key leaks: .env and .gitignore","Never train on user data without permission","Access control in RAG: people see only their own documents"]],
+  ["Model risks",["Never trust hallucination: show sources","Bias: unfair data becomes unfair results","Deepfakes and fraud: avoid them, never build them","Copyright and licences: credit and permission"]],
+  ["Governance basics",["The EU AI Act: responsibility by risk level","Transparency: users should know they are talking to AI","Keeping records: model, data, decisions"]]]],
+
+["AI System Design","Designing whole systems — the interview skill and the real-job skill: data, model, failure, cost, measurement.","2–4 weeks","Designing a system","flow",
+ ["Problem","Data","Model choice","Pipeline","Evaluation","Cost & latency"],
+ "Given “build a system that…”, you can draw the map on paper and defend every choice in one line.",
+ "Free system-design write-ups and engineering blogs",
+ [["The design steps",["Define the problem: who is the user, what is success","Data: from where, how much, how clean, how often updated","Model choice: rules, ML, LLM or agent — with reasons","Drawing the pipeline on paper","Evaluation: offline metrics + online A/B tests","Failure modes and fallbacks","Estimating cost and latency"]],
+  ["Classic design questions",["A customer-support RAG system","A fraud detection system","A recommendation system","A document search engine","A voice agent for bookings"]],
+  ["Talking about tradeoffs",["Quality vs cost vs latency: you can't max all three","Simple first; complex when evidence demands it","One line of reasoning for every decision"]]]],
+
+["Portfolio & Career","Turn skill into proof: projects that solve real problems, deployed, with numbers — then interviews and first work.","Final stretch, then ongoing","From learning to earning","flow",
+ ["Build 7–10 projects","Deploy the best 3","Portfolio","Interviews","First job / client"],
+ "Three deployed portfolio projects with proof, a clean GitHub and resume, and you can answer deep questions about everything you built.",
+ "GitHub · Kaggle · free mock-interview practice",
+ [["The projects ladder",["Practice: expense tracker / to-do CLI (Python)","Practice: library management system in OOP","Practice: dataset EDA report with graphs","Practice: house price or churn prediction","Practice: spam / sentiment classifier","Practice: image classifier with your own network","Portfolio candidate: AI attendance system with face recognition","Portfolio: RAG assistant over documents, deployed","Portfolio: an agent that does a real business job","Portfolio: a multi-agent workflow with numbers"]],
+  ["The three projects that prove you",["RAG assistant: answers with citations, faithfulness / relevance numbers on a golden dataset","Agent system: real work with tools and MCP, traces, task success rate, step / cost budget","ML/DL model: trained or fine-tuned by you, metric, calibration, model card, live demo","Each with: live link, README (problem, design, result, weakness), 2-minute demo, eval numbers"]],
+  ["GitHub profile",["Pinned: only your best 3 projects","Commit history that shows real work over time","Profile README: one line on what you build and for whom","Clear READMEs: problem, approach, result, live link, screenshots"]],
+  ["Resume",["One page, clean, with numbers — results under each project, not just tool names","Only list skills you can explain; whatever is written will be asked","Tailor it slightly for each role"]],
+  ["Building in public",["One honest post a week: what you built, what you learned","Numbers and proof, never exaggeration"]],
+  ["Interview preparation",["Python / DSA live coding","ML concepts: overfitting, metrics, leakage","Deep learning: backpropagation, CNNs, Transformers explained","GenAI: RAG failures, eval design, guardrails","SQL live queries","System design on a whiteboard","Deep questions on your own projects: why this metric, where does it fail, what would you change","Practice: make questions from your notes, answer out loud, mock interviews"]],
+  ["First work",["Small clients or freelance first: real names, real results","Internships and junior roles, project link with every application","After each rejection, improve one thing: resume, project, or how you explain"]],
+  ["Specialisation",["Start general, then go deep in one direction: agents / evals, computer vision, NLP / GenAI, or AI security","Depth in one, awareness of the rest"]],
+  ["Study system that keeps you going",["One new topic at a time: understand it, code it yourself, small exercise","One day a week for a project, one for revision","Three lines per topic: what it is, why it works, when it fails","Keep a list of your repeated mistakes — that is your real weakness","Reopen an old project after 2 months and improve it"]]]]
+];
+
+var TRENDS = [
+ ["Context engineering","Beyond prompts: the right information, at the right time, in the right shape."],
+ ["Hybrid RAG + reranking","Keyword (BM25) and vector search together, then a reranker picks the best."],
+ ["LoRA / QLoRA fine-tuning","Adapting big models to your job at low cost."],
+ ["Small & on-device models","Quantisation and distillation: cheaper, faster, private."],
+ ["Multimodal AI","Text, image and voice in one model."],
+ ["LLMOps & observability","Tracing, cost and latency monitoring, eval-gated deploys."],
+ ["AI security","Prompt-injection defence, jailbreaks, data-leak prevention."],
+ ["Inference optimisation","vLLM, caching and model routing: faster, cheaper answers."],
+ ["TypeScript as a second language","For the web side of AI products, after Python."],
+ ["AI governance","Rules like the EU AI Act: transparency and risk awareness."]
+];
+</script>
+<script>
+"use strict";
+/* ================= STATE ================= */
+var KEY = "aiml-roadmap-progress-v1";
+var done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+var openPhases = {};
+var filterMode = "all";
+var query = "";
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function leafId(p, g, l) { return p + "-" + g + "-" + l; }
+
+var totalLeaves = 0;
+PHASES.forEach(function (ph) { ph[8].forEach(function (gr) { totalLeaves += gr[1].length; }); });
+
+function phaseCounts(p) {
+  var t = 0, d = 0;
+  PHASES[p][8].forEach(function (gr, g) {
+    gr[1].forEach(function (_, l) { t++; if (done[leafId(p, g, l)]) d++; });
+  });
+  return { d: d, t: t };
+}
+function groupCounts(p, g) {
+  var leaves = PHASES[p][8][g][1], d = 0;
+  leaves.forEach(function (_, l) { if (done[leafId(p, g, l)]) d++; });
+  return { d: d, t: leaves.length };
+}
+
+/* ================= DIAGRAMS ================= */
+function diagramHTML(ph) {
+  var type = ph[4], nodes = ph[5], inner = "";
+  if (type === "network") {
+    inner = '<div class="nnwrap"><svg viewBox="0 0 520 242" role="img" aria-label="Neural network diagram">' +
+      nnSVG() + "</svg></div>" +
+      '<p class="cap">Input layer → hidden layers (patterns build up) → output layer. Training adjusts every connection weight to shrink the loss.</p>';
+  } else if (type === "layers") {
+    var subs = ["Block harmful or injected requests","Only the right people see the right data","Approval before delete / send actions","Format, private data, false claims","Records of model, data and decisions"];
+    inner = '<div class="layers">' + nodes.map(function (n, i) {
+      return '<div class="layer">' + esc(n) + "<span>" + esc(subs[i] || "") + "</span></div>";
+    }).join("") + "</div>" +
+    '<p class="cap">No single check is enough — safety comes from layers, each catching what the others miss.</p>';
+  } else {
+    var arrow = type === "cycle" ? "→" : "→";
+    inner = '<div class="flow">' + nodes.map(function (n, i) {
+      var hl = (type === "cycle" && i === 0) ? " hl" : "";
+      return (i ? '<span class="farrow" aria-hidden="true">' + arrow + "</span>" : "") +
+        '<div class="fnode' + hl + '">' + esc(n) + "</div>";
+    }).join("") + (type === "cycle" ? '<span class="farrow" aria-hidden="true">↺</span>' : "") + "</div>";
+    if (type === "cycle") inner += '<p class="cap">The loop repeats until the job is done — engineering lives around it: permissions, error handling, cost, monitoring.</p>';
+  }
+  return '<div class="diagram"><h4>' + esc(ph[3]) + "</h4>" + inner + "</div>";
+}
+function nnSVG() {
+  var layers = [[70, [45, 95, 145, 195]], [215, [30, 75, 120, 165, 210]], [360, [55, 115, 175]], [470, [90, 150]]];
+  var labels = ["Input", "Hidden", "Hidden", "Output"];
+  var s = "";
+  for (var a = 0; a < layers.length - 1; a++) {
+    layers[a][1].forEach(function (y1) {
+      layers[a + 1][1].forEach(function (y2) {
+        s += '<line x1="' + layers[a][0] + '" y1="' + y1 + '" x2="' + layers[a + 1][0] + '" y2="' + y2 + '" stroke="#bfdbfe" stroke-width="1.2"/>';
+      });
+    });
+  }
+  layers.forEach(function (layer, i) {
+    layer[1].forEach(function (y) {
+      var fill = i === layers.length - 1 ? "#2563eb" : "#fff";
+      s += '<circle cx="' + layer[0] + '" cy="' + y + '" r="15" fill="' + fill + '" stroke="#2563eb" stroke-width="2"/>';
+    });
+    s += '<text x="' + layer[0] + '" y="228" text-anchor="middle" font-size="12" fill="#6b7280" font-family="inherit">' + labels[i] + "</text>";
+  });
+  return s;
+}
+
+/* ================= RENDER ================= */
+var main = document.getElementById("main");
+var side = document.getElementById("sideNav");
+
+function matches(text) { return !query || text.toLowerCase().indexOf(query) !== -1; }
+function leafVisible(p, g, l) {
+  var isDone = !!done[leafId(p, g, l)];
+  if (filterMode === "done" && !isDone) return false;
+  if (filterMode === "todo" && isDone) return false;
+  if (!query) return true;
+  var ph = PHASES[p];
+  return matches(ph[0]) || matches(ph[8][g][0]) || matches(ph[8][g][1][l]);
+}
+
+function render() {
+  var html = "", visibleLeaves = 0;
+  PHASES.forEach(function (ph, p) {
+    var groupsHtml = "", phaseVisible = 0;
+    ph[8].forEach(function (gr, g) {
+      var leavesHtml = "", gv = 0;
+      gr[1].forEach(function (leaf, l) {
+        if (!leafVisible(p, g, l)) return;
+        gv++; phaseVisible++; visibleLeaves++;
+        var id = leafId(p, g, l), isDone = !!done[id];
+        leavesHtml += '<li class="leaf' + (isDone ? " done" : "") + '"><label>' +
+          '<input type="checkbox" data-leaf="' + id + '"' + (isDone ? " checked" : "") +
+          ' aria-label="' + esc(leaf) + '"><span class="txt">' + esc(leaf) + "</span></label></li>";
+      });
+      if (!gv) return;
+      var gc = groupCounts(p, g);
+      var gState = gc.d === gc.t ? " checked" : (gc.d > 0 ? ' data-ind="1"' : "");
+      groupsHtml += '<div class="group"><div class="group-head">' +
+        '<input type="checkbox" data-group="' + p + "-" + g + '"' + gState +
+        ' aria-label="Tick all of ' + esc(gr[0]) + '">' +
+        "<h3>" + esc(gr[0]) + '</h3><span class="gp">' + gc.d + " / " + gc.t + "</span></div>" +
+        '<ul class="leaves">' + leavesHtml + "</ul></div>";
+    });
+    if (!phaseVisible) return;
+    var pc = phaseCounts(p);
+    var pct = pc.t ? Math.round(pc.d / pc.t * 100) : 0;
+    var isOpen = query || filterMode !== "all" ? true : !!openPhases[p];
+    html += '<section class="phase' + (isOpen ? " open" : "") + '" id="phase-' + p + '">' +
+      '<button class="phase-head" type="button" data-toggle="' + p + '" aria-expanded="' + isOpen + '">' +
+      '<span class="pnum' + (pc.d === pc.t ? " done" : "") + '">' + (pc.d === pc.t ? "✓" : p) + "</span>" +
+      '<span class="ptitle"><h2>Phase ' + p + " · " + esc(ph[0]) + "</h2><p>" + esc(ph[1]) + "</p></span>" +
+      '<span class="pmeta"><span class="pp">' + pct + '%</span><br><span class="pc">' + pc.d + " / " + pc.t + " done</span></span>" +
+      '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg>' +
+      "</button>" +
+      '<div class="bar"><i class="' + (pct === 100 ? "full" : "") + '" style="width:' + pct + '%"></i></div>' +
+      '<div class="phase-body">' +
+      '<div class="meta-line"><span class="chip">Time: ' + esc(ph[2]) + '</span><span class="chip grey">' + pc.t + " topics</span></div>" +
+      diagramHTML(ph) +
+      groupsHtml +
+      '<div class="checkpoint"><b>Checkpoint — </b>' + esc(ph[6]) + "</div>" +
+      '<p class="res"><b>Free resources:</b> ' + esc(ph[7]) + "</p>" +
+      "</div></section>";
+  });
+
+  if (!query && filterMode === "all") {
+    html += '<section class="trends"><h2>What is coming in 2027–28</h2>' +
+      "<p>These are already woven into the phases above — context engineering, hybrid RAG, LoRA, small models, multimodal, LLMOps, AI security, inference optimisation, TypeScript and governance — so the path stays current while you walk it.</p>" +
+      '<div class="trend-grid">' + TRENDS.map(function (t) {
+        return '<div class="trend"><b>' + esc(t[0]) + "</b><span>" + esc(t[1]) + "</span></div>";
+      }).join("") + "</div></section>";
+  }
+
+  if (!visibleLeaves) {
+    html = '<div class="empty" style="display:block"><b>Nothing matches</b>' +
+      (filterMode === "done" ? "You have not ticked anything yet — your first tick is waiting in Phase 0." :
+       filterMode === "todo" && !query ? "Everything is ticked off. The whole roadmap is complete." :
+       "Try a different search word.") + "</div>";
+  }
+  main.innerHTML = html;
+
+  main.querySelectorAll("input[data-ind]").forEach(function (cb) { cb.indeterminate = true; });
+
+  var note = document.getElementById("resultNote");
+  if (query || filterMode !== "all") {
+    note.style.display = "block";
+    note.textContent = visibleLeaves + (visibleLeaves === 1 ? " topic" : " topics") + " shown" +
+      (query ? ' for "' + query + '"' : "") + ".";
+  } else note.style.display = "none";
+
+  renderSide();
+  renderDash();
+}
+
+function renderSide() {
+  var html = "<h3>The path</h3>";
+  PHASES.forEach(function (ph, p) {
+    var pc = phaseCounts(p);
+    var pct = pc.t ? Math.round(pc.d / pc.t * 100) : 0;
+    html += '<a href="#phase-' + p + '" data-jump="' + p + '">' +
+      '<span class="num' + (pc.d === pc.t ? " done" : "") + '">' + (pc.d === pc.t ? "✓" : p) + "</span>" +
+      "<span>" + esc(ph[0]) + '</span><span class="sp">' + pct + "%</span></a>";
+  });
+  side.innerHTML = html;
+}
+
+function firstTodo() {
+  for (var p = 0; p < PHASES.length; p++)
+    for (var g = 0; g < PHASES[p][8].length; g++)
+      for (var l = 0; l < PHASES[p][8][g][1].length; l++)
+        if (!done[leafId(p, g, l)])
+          return { p: p, text: PHASES[p][8][g][1][l], where: "Phase " + p + " · " + PHASES[p][0] + " · " + PHASES[p][8][g][0] };
+  return null;
+}
+
+function renderDash() {
+  var d = 0, phasesDone = 0;
+  PHASES.forEach(function (_, p) {
+    var pc = phaseCounts(p); d += pc.d;
+    if (pc.d === pc.t) phasesDone++;
+  });
+  var pct = totalLeaves ? Math.round(d / totalLeaves * 100) : 0;
+  document.getElementById("bigPct").textContent = pct + "%";
+  document.getElementById("ringArc").style.strokeDashoffset = (326.7 * (1 - (totalLeaves ? d / totalLeaves : 0))).toFixed(1);
+  document.getElementById("ringArc").style.stroke = pct === 100 ? "#16a34a" : "#2563eb";
+  document.getElementById("statDone").textContent = d + " / " + totalLeaves;
+  document.getElementById("statLeft").textContent = totalLeaves - d;
+  document.getElementById("statPhases").textContent = phasesDone + " / " + PHASES.length;
+  var nx = firstTodo();
+  document.getElementById("nextWhat").textContent = nx ? nx.text + "  —  " + nx.where : "Roadmap complete. Every topic ticked off.";
+  document.getElementById("nextBtn").style.display = nx ? "" : "none";
+}
+
+/* ================= EVENTS ================= */
+main.addEventListener("change", function (e) {
+  var t = e.target;
+  if (t.matches("input[data-leaf]")) {
+    if (t.checked) done[t.dataset.leaf] = 1; else delete done[t.dataset.leaf];
+    save(); render();
+  } else if (t.matches("input[data-group]")) {
+    var parts = t.dataset.group.split("-"), p = +parts[0], g = +parts[1];
+    PHASES[p][8][g][1].forEach(function (_, l) {
+      if (t.checked) done[leafId(p, g, l)] = 1; else delete done[leafId(p, g, l)];
+    });
+    save(); render();
+  }
+});
+main.addEventListener("click", function (e) {
+  var head = e.target.closest("[data-toggle]");
+  if (!head) return;
+  var p = +head.dataset.toggle;
+  openPhases[p] = !openPhases[p];
+  var sec = document.getElementById("phase-" + p);
+  sec.classList.toggle("open", !!openPhases[p]);
+  head.setAttribute("aria-expanded", !!openPhases[p]);
+});
+side.addEventListener("click", function (e) {
+  var a = e.target.closest("[data-jump]");
+  if (!a) return;
+  e.preventDefault();
+  jumpToPhase(+a.dataset.jump);
+});
+function jumpToPhase(p) {
+  if (query || filterMode !== "all") {
+    query = ""; filterMode = "all";
+    document.getElementById("search").value = "";
+    document.getElementById("clearSearch").style.display = "none";
+    document.querySelectorAll(".seg button").forEach(function (b) { b.classList.toggle("on", b.dataset.filter === "all"); });
+  }
+  openPhases[p] = true;
+  render();
+  var sec = document.getElementById("phase-" + p);
+  if (sec) {
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash");
+  }
+}
+document.getElementById("nextBtn").addEventListener("click", function () {
+  var nx = firstTodo();
+  if (nx) jumpToPhase(nx.p);
+});
+var searchInput = document.getElementById("search");
+searchInput.addEventListener("input", function () {
+  query = searchInput.value.trim().toLowerCase();
+  document.getElementById("clearSearch").style.display = query ? "block" : "none";
+  render();
+});
+document.getElementById("clearSearch").addEventListener("click", function () {
+  searchInput.value = ""; query = "";
+  this.style.display = "none";
+  render(); searchInput.focus();
+});
+document.querySelectorAll(".seg button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    filterMode = b.dataset.filter;
+    document.querySelectorAll(".seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+});
+document.getElementById("expandAll").addEventListener("click", function () {
+  PHASES.forEach(function (_, p) { openPhases[p] = true; }); render();
+});
+document.getElementById("collapseAll").addEventListener("click", function () {
+  openPhases = {}; render();
+});
+var overlay = document.getElementById("overlay");
+document.getElementById("resetBtn").addEventListener("click", function () { overlay.classList.add("show"); });
+document.getElementById("cancelReset").addEventListener("click", function () { overlay.classList.remove("show"); });
+overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.classList.remove("show"); });
+document.getElementById("confirmReset").addEventListener("click", function () {
+  done = {}; save(); overlay.classList.remove("show"); render();
+});
+
+/* first visit: open the phase you are currently on */
+(function () {
+  var nx = firstTodo();
+  openPhases[nx ? nx.p : 0] = true;
+  render();
+})();
+
+/* ================= SUBTLE PARTICLE NETWORK (header only) ================= */
+(function () {
+  var canvas = document.getElementById("particles");
+  var ctx = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pts = [], mouse = { x: -9999, y: -9999 }, W = 0, H = 0, raf = null;
+  function resize() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(26, Math.min(64, Math.round(W / 18)));
+    pts = [];
+    for (var i = 0; i < n; i++) pts.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
+      r: 1.4 + Math.random() * 1.1
+    });
+    if (reduced) draw();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var i, j, a, b, dx, dy, dist;
+    for (i = 0; i < pts.length; i++) for (j = i + 1; j < pts.length; j++) {
+      a = pts[i]; b = pts[j]; dx = a.x - b.x; dy = a.y - b.y; dist = dx * dx + dy * dy;
+      if (dist < 12100) {
+        ctx.strokeStyle = "rgba(37,99,235," + (0.16 * (1 - dist / 12100)).toFixed(3) + ")";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    for (i = 0; i < pts.length; i++) {
+      a = pts[i]; dx = a.x - mouse.x; dy = a.y - mouse.y; dist = dx * dx + dy * dy;
+      if (dist < 19600) {
+        ctx.strokeStyle = "rgba(37,99,235," + (0.38 * (1 - dist / 19600)).toFixed(3) + ")";
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(37,99,235,0.5)";
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
+    }
+  }
+  function step() {
+    pts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      p.x = Math.max(0, Math.min(W, p.x)); p.y = Math.max(0, Math.min(H, p.y));
+    });
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+  window.addEventListener("pointermove", function (e) {
+    var r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  }, { passive: true });
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+    else if (!reduced && !raf) step();
+  });
+  resize();
+  if (!reduced) step();
+})();
+</script>
+</body>
+</html>
